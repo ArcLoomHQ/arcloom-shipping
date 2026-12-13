@@ -42,6 +42,14 @@ class ShippingModel:
 
     def decide(self, context: Context) -> Decision:
         match = re.search(r"\bORD-\d{4}\b", context.task.request, re.IGNORECASE)
+        if match is None and re.search(
+            r"\b(?:that|same) order\b|刚才那单|上一单", context.task.request, re.IGNORECASE,
+        ):
+            for message in reversed(context.messages):
+                if message.role == "user":
+                    match = re.search(r"\bORD-\d{4}\b", message.content, re.IGNORECASE)
+                    if match:
+                        break
         if match is None:
             return Decision(Reply("Please provide the order ID (for example, ORD-1001).", "needs_input"))
         order_id = match.group().upper()
