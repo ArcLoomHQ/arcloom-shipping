@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arcloom-shipping"
+version = "0.1.0"
+description = "Offline order tracking tools and a deterministic shipping profile for ArcLoom."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "arcloom>=0.1,<0.2",
+]
+
+[project.entry-points."arcloom.profiles"]
+shipping = "arcloom_shipping:SHIPPING_PROFILE"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["arcloom_shipping"]
